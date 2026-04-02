@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_graph"
+    app:startDestination="@id/profileFragment">
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="project.project1.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+
+        <action
+            android:id="@+id/action_profileFragment_to_profileDetailsFragment"
+            app:destination="@id/profileDetailsFragment">
+            <argument
+                android:name="userName"
+                app:argType="string" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileDetailsFragment"
+        android:name="project.project1.ProfileDetailsFragment"
+        android:label="Profile Details"
+        tools:layout="@layout/fragment_profile_details">
+
+        <argument
+            android:name="userName"
+            app:argType="string" />
+
+        <!-- Deep link to this destination -->
+        <deepLink
+            android:id="@+id/profileDetailsDeepLink"
+            android:autoVerify="true"
+            app:uri="myapp://profile/{userName}" />
+    </fragment>
+
+</navigation>
